@@ -23,7 +23,7 @@
   不打包、不测试、不文档化。
 - `dockview` 自带完整 `.d.ts`（`dist/cjs/index.d.ts` 及其子目录），声明照它写，不要照源码猜；
   样式在 `dist/styles/dockview.css`，单独由页面链接（demo 由 `copyDockviewStyles` 拷进资源，
-  playground 页用 `addLinkedSheet` 再挂进 shadow 树）。
+  playground 页用 `addLinkedSheet` 把那张表的绝对 URL 再 `<link>` 进 shadow 树）。
 - 联合类型字段（`AddPanelOptions.position` / `params`、`dndEdges`、`overflow` 等）保持 `JsAny`；
   `SerializedDockview` / `SerializedSplitview` 故意声明为空 `external interface`，只在
   `toJSON` → `fromJSON` 之间传递。
