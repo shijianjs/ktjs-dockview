@@ -18,6 +18,8 @@ import io.github.shijianjs.ktjs.dockview.dockviewOptions
 import io.github.shijianjs.ktjs.dockview.listen
 import io.github.shijianjs.ktjs.dockview.themeDark
 import io.github.shijianjs.ktjs.dockview.themeLight
+import io.github.shijianjs.ktjs.dockview.demo.dataPanelAttr
+import io.github.shijianjs.ktjs.dockview.demo.dataRendererAttr
 import io.github.shijianjs.ktjs.dom.css.cssSheet
 import io.github.shijianjs.ktjs.dom.css.dsl.className
 import io.github.shijianjs.ktjs.dom.css.dsl.invoke
@@ -272,8 +274,8 @@ internal class PanelRenderer(
     override fun init(parameters: GroupPanelPartInitParameters) {
         panelId = parameters.api.id
         element.classList.add(BODY)
-        element.dataset["renderer"] = componentName
-        element.dataset["panel"] = parameters.api.id
+        element.dataRendererAttr.value = componentName
+        element.dataPanelAttr.value = parameters.api.id
         draw(parameters.title)
     }
 
