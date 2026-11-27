@@ -25,7 +25,6 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.dom.i18n.invoke
-import io.github.shijianjs.ktjs.vaadin.button.createButton
 import web.cssom.CSSStyleSheet
 import web.cssom.ClassName
 import web.cssom.pct
@@ -36,6 +35,7 @@ import web.events.EventHandler
 import web.events.addHandler
 import web.html.HTMLDivElement
 import web.html.HtmlTagName
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 
 /**
  * The one thing the wrapper exists for: a dock a reader can drive.
@@ -57,13 +57,13 @@ internal class PlaygroundPage : DemoPage() {
 
     private val status = Readout.NAME { show() }
 
-    private val addPanel = createButton()
+    private val addPanel = VaadinTagName.button()
 
-    private val saveLayout = createButton()
+    private val saveLayout = VaadinTagName.button()
 
-    private val restoreLayout = createButton()
+    private val restoreLayout = VaadinTagName.button()
 
-    private val switchTheme = createButton()
+    private val switchTheme = VaadinTagName.button()
 
     private val renderers = mutableListOf<PanelRenderer>()
 
