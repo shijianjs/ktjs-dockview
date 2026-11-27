@@ -1,15 +1,13 @@
 package io.github.shijianjs.ktjs.dockview.demo.page.conventions
 
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import web.dom.TagName
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.bulletList
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.page.bullets
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
+import web.dom.TagName
 import web.html.HTMLElement
 import web.html.HtmlTagName
 
@@ -21,30 +19,26 @@ import web.html.HtmlTagName
  */
 internal class ConventionsPage : DemoPage() {
 
-    private val binder = Binder(conventionsTexts)
-
-    private val list: HTMLElement = bulletList(emptyList())
+    private val list: HTMLElement = HtmlTagName.ul { bullets(emptyList()) }
 
     init {
         val section = SectionBlock.NAME { show() }
-        binder.bind(section.heading) { it.heading }
-        binder.bind(section.hint) { it.hint }
+        conventionsTexts.bind(section.heading) { it.heading }
+        conventionsTexts.bind(section.hint) { it.hint }
         section.body.append(list)
 
         body.append(section.root)
-    }
-
-    override fun applyTranslation(lang: Lang) {
-        val current = conventionsTexts[lang]
-        setTitle(current.title)
-        setSummary(current.summary)
-        binder.apply(lang)
-
-        list.replaceChildren(*current.lines.map { HtmlTagName.li { textContent = it } }.toTypedArray())
+        conventionsTexts {
+            val copy = it
+            setTitle(copy.title)
+            setSummary(copy.summary)
+            list.replaceChildren(*copy.lines.map { HtmlTagName.li { textContent = it } }.toTypedArray())
+        }
     }
 
     companion object : ConventionsPageDefaultReference() {
         private val english: ConventionsTexts = ConventionsTexts(
+            i18nLang = Langs.EN,
             title = "Conventions",
             summary = "The rules this wrapper follows: declarations only, no dynamic, and every type named the " +
                 "way upstream names it.",
@@ -59,6 +53,7 @@ internal class ConventionsPage : DemoPage() {
             ),
         )
         private val chinese: ConventionsTexts = ConventionsTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "约定",
             summary = "这个封装遵守的规矩：只做声明、不用 dynamic，每个类型都沿用上游的命名。",
             heading = "这个模块遵守的规矩",
@@ -71,9 +66,6 @@ internal class ConventionsPage : DemoPage() {
                 "页面是一组组件；每份样式表都属于持有它的那个组件。",
             ),
         )
-        private val conventionsTexts: Translations<ConventionsTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
-        )
+        private val conventionsTexts: Translations<ConventionsTexts> = Translations(english, chinese)
     }
 }

@@ -1,14 +1,9 @@
 package io.github.shijianjs.ktjs.dockview.demo.page.playground
 
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.ExampleBox
-import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.DemoPage
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Readout
+import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dockview.DockviewApi
 import io.github.shijianjs.ktjs.dockview.DockviewIDisposable
@@ -27,6 +22,9 @@ import io.github.shijianjs.ktjs.dom.css.cssSheet
 import io.github.shijianjs.ktjs.dom.css.dsl.className
 import io.github.shijianjs.ktjs.dom.css.dsl.invoke
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.vaadin.button.createButton
 import web.cssom.CSSStyleSheet
 import web.cssom.ClassName
@@ -52,8 +50,6 @@ import web.html.HtmlTagName
  */
 internal class PlaygroundPage : DemoPage() {
 
-    private val binder = Binder(playgroundTexts)
-
     private val host: HTMLDivElement = HtmlTagName.div {
         classList.add(HOST)
         id = ElementId("dockview-host")
@@ -71,8 +67,6 @@ internal class PlaygroundPage : DemoPage() {
 
     private val renderers = mutableListOf<PanelRenderer>()
 
-    private var current: PlaygroundTexts = english
-
     /** The trailing note of the readout ("layout saved", …); it survives layout events until the next action. */
     private var suffix: String? = null
 
@@ -88,8 +82,8 @@ internal class PlaygroundPage : DemoPage() {
 
     init {
         val section = SectionBlock.NAME { show() }
-        binder.bind(section.heading) { it.heading }
-        binder.bind(section.hint) { it.hint }
+        playgroundTexts.bind(section.heading) { it.heading }
+        playgroundTexts.bind(section.hint) { it.hint }
         section.body.append(
             ExampleBox.NAME { add(host, Row.NAME { add(addPanel, saveLayout, restoreLayout, switchTheme) }, status.root) },
         )
@@ -103,7 +97,7 @@ internal class PlaygroundPage : DemoPage() {
         api = createDockview(
             host,
             dockviewComponentOptions(createComponent = { options ->
-                PanelRenderer(HtmlTagName.div(), options.name) { current }.also { renderers += it }
+                PanelRenderer(HtmlTagName.div(), options.name, playgroundTexts).also { renderers += it }
             }) {
                 theme = themeDark
             },
@@ -127,7 +121,7 @@ internal class PlaygroundPage : DemoPage() {
                 addPanelOptions {
                     id = "extra-$added"
                     component = COMPONENT
-                    title = current.extraTitle.replace("$", added.toString())
+                    title = playgroundTexts.current.extraTitle.replace("$", added.toString())
                 },
             )
             suffix = null
@@ -135,35 +129,48 @@ internal class PlaygroundPage : DemoPage() {
         })
         saveLayout.clickEvent.addHandler(EventHandler {
             saved = api.toJSON()
-            suffix = current.savedSuffix
+            suffix = playgroundTexts.current.savedSuffix
             writeStatus()
         })
         restoreLayout.clickEvent.addHandler(EventHandler {
             val layout = saved
             if (layout == null) {
-                suffix = current.nothingSavedSuffix
+                suffix = playgroundTexts.current.nothingSavedSuffix
                 writeStatus()
             } else {
                 renderers.clear()
                 api.fromJSON(layout)
                 applyPanelTexts()
-                suffix = current.restoredSuffix
+                suffix = playgroundTexts.current.restoredSuffix
                 writeStatus()
             }
         })
         switchTheme.clickEvent.addHandler(EventHandler {
             dark = !dark
             api.updateOptions(dockviewOptions { theme = themeFor(dark) })
-            suffix = if (dark) current.darkSuffix else current.lightSuffix
+            suffix = if (dark) playgroundTexts.current.darkSuffix else playgroundTexts.current.lightSuffix
             writeStatus()
         })
 
         writeStatus()
+        playgroundTexts {
+            val copy = it
+            setTitle(copy.title)
+            setSummary(copy.summary)
+            addPanel.textContent = copy.addPanel
+            saveLayout.textContent = copy.saveLayout
+            restoreLayout.textContent = copy.restoreLayout
+            switchTheme.textContent = copy.switchTheme
+            applyPanelTexts()
+            // The note belongs to the previous language; drop it rather than show a half-translated readout.
+            suffix = null
+            writeStatus()
+        }
     }
 
     /** Reads the panel count from upstream, so the readout cannot drift from the dock. */
     private fun writeStatus() {
-        val base = "${current.statusPrefix}: ${api.panels.size}"
+        val base = "${playgroundTexts.current.statusPrefix}: ${api.panels.size}"
         status.set(if (suffix == null) base else "$base · $suffix")
     }
 
@@ -172,25 +179,10 @@ internal class PlaygroundPage : DemoPage() {
     /** Rewrites the tab titles and the panel copy after a language switch or a `fromJSON`. */
     private fun applyPanelTexts() {
         api.panels.forEach { panel ->
-            val text = current.panels.firstOrNull { it.id == panel.id } ?: return@forEach
+            val text = playgroundTexts.current.panels.firstOrNull { it.id == panel.id } ?: return@forEach
             panel.api.setTitle(text.title)
         }
-        renderers.forEach { it.applyText(current) }
-    }
-
-    override fun applyTranslation(lang: Lang) {
-        current = playgroundTexts[lang]
-        setTitle(current.title)
-        setSummary(current.summary)
-        binder.apply(lang)
-        addPanel.textContent = current.addPanel
-        saveLayout.textContent = current.saveLayout
-        restoreLayout.textContent = current.restoreLayout
-        switchTheme.textContent = current.switchTheme
-        applyPanelTexts()
-        // The note belongs to the previous language; drop it rather than show a half-translated readout.
-        suffix = null
-        writeStatus()
+        renderers.forEach { it.applyText() }
     }
 
     companion object : PlaygroundPageDefaultReference() {
@@ -201,6 +193,7 @@ internal class PlaygroundPage : DemoPage() {
         private const val DOCKVIEW_CSS = "dockview.css"
 
         private val english: PlaygroundTexts = PlaygroundTexts(
+            i18nLang = Langs.EN,
             title = "Playground",
             summary = "A dock created by `createDockview`: panels can be added, saved as JSON and restored, " +
                 "and the theme swaps without rebuilding the layout.",
@@ -225,6 +218,7 @@ internal class PlaygroundPage : DemoPage() {
             ),
         )
         private val chinese: PlaygroundTexts = PlaygroundTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "演练场",
             summary = "用 `createDockview` 建的一个 dock：面板可以新增、存成 JSON 再恢复，换主题不用重建布局。",
             heading = "驱动这个 dock",
@@ -247,10 +241,7 @@ internal class PlaygroundPage : DemoPage() {
                 PanelTexts("charlie", "丙", "关掉它，空分组会跟着关闭"),
             ),
         )
-        private val playgroundTexts: Translations<PlaygroundTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
-        )
+        private val playgroundTexts: Translations<PlaygroundTexts> = Translations(english, chinese)
 
         /** The host's own class: dockview needs a parent with a height, and the page's sheet owns that. */
         private val HOST: ClassName = ClassName("dockview-host")
@@ -273,7 +264,7 @@ internal class PlaygroundPage : DemoPage() {
 internal class PanelRenderer(
     override val element: HTMLDivElement,
     private val componentName: String,
-    private val texts: () -> PlaygroundTexts,
+    private val texts: Translations<PlaygroundTexts>,
 ) : IContentRenderer {
 
     private var panelId: String? = null
@@ -287,15 +278,15 @@ internal class PanelRenderer(
     }
 
     /** Rewrites the heading and the copy; the tab title is set by the page through the panel API. */
-    fun applyText(current: PlaygroundTexts) {
+    fun applyText() {
         val id = panelId ?: return
-        draw(current.panels.firstOrNull { it.id == id }?.title ?: id)
+        draw(texts.current.panels.firstOrNull { it.id == id }?.title ?: id)
     }
 
     override fun dispose() = Unit
 
     private fun draw(title: String) {
-        val copy = texts().panels.firstOrNull { it.id == panelId }?.body.orEmpty()
+        val copy = texts.current.panels.firstOrNull { it.id == panelId }?.body.orEmpty()
         element.replaceChildren(
             HtmlTagName.strong { textContent = title },
             HtmlTagName.div { textContent = copy },
