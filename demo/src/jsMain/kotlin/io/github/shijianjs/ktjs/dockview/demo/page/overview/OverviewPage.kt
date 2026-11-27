@@ -5,7 +5,6 @@ import io.github.shijianjs.ktjs.demo.page.Grid
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.ink
 import io.github.shijianjs.ktjs.demo.marker.dataRouteAttr
-import io.github.shijianjs.ktjs.dockview.demo.siteTexts
 import io.github.shijianjs.ktjs.dom.css.cssSheet
 import io.github.shijianjs.ktjs.dom.css.dsl.child
 import io.github.shijianjs.ktjs.dom.css.dsl.className
@@ -26,6 +25,7 @@ import web.cssom.None
 import web.cssom.number
 import web.html.HTMLElement
 import web.html.HtmlTagName
+import io.github.shijianjs.ktjs.dockview.demo.SiteTexts
 
 /**
  * Landing page: what the module wraps, and the three pages that follow it.
@@ -53,7 +53,7 @@ internal class OverviewPage : DemoPage() {
             val copy = it
             setTitle(copy.title)
             setSummary(copy.summary)
-            val site = siteTexts.current
+            val site = SiteTexts.translations.current
             cards.forEach { entry ->
                 entry.card.cardTitle = site.pageTitles[entry.id] ?: entry.id
                 entry.summary.textContent = copy.cardSummaries[entry.id].orEmpty()
