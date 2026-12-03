@@ -12,7 +12,7 @@ import io.github.shijianjs.ktjs.dockview.demo.page.playground.PlaygroundPage
 object SiteMenu {
 
     /** The Kotlin version this module builds with; the navbar shows it next to the title. */
-    const val VERSION: String = "Kotlin/JS 2.4.21"
+    const val VERSION: String = "Kotlin/JS 2.5.0"
 
     /** The documentation site of this wrapper. */
     const val DOCS_URL: String = "https://shijianjs.github.io/ktjs-dockview/"
