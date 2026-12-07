@@ -62,7 +62,7 @@ ktjs-docusaurus = { module = "io.github.shijianjs:ktjs-docusaurus", version.ref 
 ktjs-docusaurus-kit = { module = "io.github.shijianjs:ktjs-docusaurus-kit", version.ref = "ktjs-docusaurus-kit" }
 ktjs-demo-kit-js = { module = "io.github.shijianjs:ktjs-demo-kit", version.ref = "ktjs-demo-kit" }
 ktjs-vaadin-web-components-js = { module = "io.github.shijianjs:ktjs-vaadin-web-components", version.ref = "ktjs-vaadin-web-components" }
-ktjs-iconify-icon-js = { module = "io.github.shijianjs:ktjs-iconify-icon-js", version.ref = "ktjs-iconify-icon" }
+ktjs-iconify-icon-js = { module = "io.github.shijianjs:ktjs-iconify-icon", version.ref = "ktjs-iconify-icon" }
 ktjs-dom-kit = { module = "io.github.shijianjs:ktjs-dom-kit", version.ref = "ktjs-dom-kit" }
 # The element processor keeps its own version in the kit's build; `processor` rather than `ksp`
 # so the accessor cannot be confused with the KSP plugin extension.
