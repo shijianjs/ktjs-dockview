@@ -1,6 +1,6 @@
 # ktjs-dockview
 
-<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-dockview-logo.png" width="120" alt="ktjs-dockview"></p>
+<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-dockview-logo.svg" width="120" alt="ktjs-dockview"></p>
 
 [`dockview`](https://www.npmjs.com/package/dockview) 的 Kotlin/JS 封装：带标签页、分组、分栏与拖拽的
 停靠布局引擎，按上游自带的 `.d.ts` 声明。

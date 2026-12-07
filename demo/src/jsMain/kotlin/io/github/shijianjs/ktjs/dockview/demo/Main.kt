@@ -41,7 +41,7 @@ public fun main() {
             docsUrl = SiteMenu.DOCS_URL,
             apiUrl = SiteMenu.API_URL,
             sourceUrl = SiteMenu.SOURCE_URL,
-            logoSrc = "img/ktjs-dockview-logo.png",
+            logoSrc = "img/ktjs-dockview-logo.svg",
         ),
     )
 }

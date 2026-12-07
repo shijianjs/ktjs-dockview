@@ -53,8 +53,8 @@ wrapper。**本仓库是一个真实封装，不再承担模板职责**：模板
   解出来交给插件放到 `static/ktjs-client/`，再由 `ClientModule.kt` 在 hydrate 之后按 locale 的
   `baseUrl` 加载。Node 会读配置文件，所以这个 bundle 绝不能进 `docs` 的 Kotlin 依赖图。
   Logo 只有一份（`docs/src/jsMain/resources/static/img/`），demo 用 `brandAssets` 任务拷进自己的资源；
-  浏览器标签页的 favicon 也用它（`<link rel="icon" type="image/png" href="img/<name>-logo.png">`），
-  demo 与文档站指向同一张 PNG，不另做 ico。
+  浏览器标签页的 favicon 也用它（`<link rel="icon" href="img/<name>-logo.svg">`），
+  demo 与文档站指向同一张 SVG，不另做 ico 或 PNG 渲染。
 
 Kotlin 包名统一以账号的 GitHub Pages 域名倒写为前缀：`io.github.<owner>.ktjs.<name>`。不要用裸根包
 （`vaadin`、`echarts`、`iconify` 之类），否则项目间以及与其他库容易在同一 classpath 上撞包。新增模块时

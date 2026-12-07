@@ -1,6 +1,6 @@
 # ktjs-dockview
 
-<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-dockview-logo.png" width="120" alt="ktjs-dockview"></p>
+<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-dockview-logo.svg" width="120" alt="ktjs-dockview"></p>
 
 A Kotlin/JS wrapper for [`dockview`](https://www.npmjs.com/package/dockview): the dock layout engine
 with tabs, groups, split views and drag-and-drop, declared from upstream's own `.d.ts` files.
