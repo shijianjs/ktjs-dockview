@@ -1,5 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1024 1024" version="1.1" id="svg63" xmlns:svg="http://www.w3.org/2000/svg" role="img" aria-label="ktjs-dockview logo">
-  <title>ktjs-dockview logo</title>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="1024"
+   height="1024"
+   viewBox="0 0 1024 1024"
+   version="1.1"
+   id="svg63"
+   sodipodi:docname="ktjs-dockview.png_00002_.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview63"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="4.4636116"
+     inkscape:cx="94.878328"
+     inkscape:cy="789.49522"
+     inkscape:window-width="1920"
+     inkscape:window-height="1010"
+     inkscape:window-x="1913"
+     inkscape:window-y="-6"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg63" />
   <defs
      id="defs34">
     <linearGradient
@@ -269,14 +299,16 @@
     <path
        fill="url(#window-gradient)"
        d="m 457,217 h 452 c 31,0 54,23 54,55 v 453 c 0,35 -26,63 -61,63 H 424 V 272 c 0,-31 9,-55 33,-55 z"
-       id="path35" />
+       id="path35"
+       sodipodi:nodetypes="ssssscss" />
   </g>
   <g
      id="browser-title-bar">
     <path
        fill="url(#header-gradient)"
        d="m 424,323 h 235 c 19,0 34,13 34,32 v 31 H 424 Z"
-       id="path36" />
+       id="path36"
+       sodipodi:nodetypes="cssccc" />
     <path
        fill="url(#panel-header-gradient)"
        d="M746 323H903C919 323 929 336 929 353V377H720V353C720 336 730 323 746 323Z"
@@ -421,7 +453,8 @@
     <path
        fill="url(#ribbon-gradient)"
        d="m 536,76 h 104 c 22,0 38,12 44,30 7,18 1,34 -12,49 L 146,749 c -14,15 -22,29 -9,44 7,9 22.0163,13.3279 40.0163,13.3279 C 110.0163,806.3279 59,751 59,682 V 574 c 0,-22 7,-36 22,-53 L 486,96 c 13,-13 28,-20 50,-20 z"
-       id="path57" />
+       id="path57"
+       sodipodi:nodetypes="sscccccssccs" />
   </g>
   <g
      id="medical-cross-outline">
@@ -446,7 +479,8 @@
     <path
        fill="url(#paper-cap-gradient)"
        d="M 664.67327,692.80198 847,753 c 16,5 25,20 20,38 l -7,25 -254,-76 7,-24 c 7.68967,-13.78714 34.11703,-28.12666 51.67327,-23.19802 z"
-       id="path61" />
+       id="path61"
+       sodipodi:nodetypes="ccccccc" />
   </g>
   <g
      id="document-lines">
