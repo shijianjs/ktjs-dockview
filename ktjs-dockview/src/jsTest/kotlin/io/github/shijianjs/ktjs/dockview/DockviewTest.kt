@@ -4,6 +4,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import web.cssom.px
 import web.dom.document
 import web.html.HTMLDivElement
 import web.html.HTMLElement
@@ -19,8 +20,8 @@ import web.html.HtmlTagName
 class DockviewTest {
 
     private fun container(): HTMLElement = document.createElement(HtmlTagName.div).also { element ->
-        element.style.width = "800px"
-        element.style.height = "400px"
+        element.style.width = 800.px
+        element.style.height = 400.px
         document.body.append(element)
     }
 
