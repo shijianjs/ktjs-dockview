@@ -2,7 +2,7 @@
 
 ## 上游 API 覆盖
 
-把 `dockview` 8.9.1 的公开声明（`dist/cjs/index.d.ts`：四个工厂、组件与四个 API 类、18 个主题、
+把 `dockview` 8.11.1 的公开声明（`dist/cjs/index.d.ts`：四个工厂、组件与四个 API 类、18 个主题、
 选项与事件形状）映射成 Kotlin 类型，并在浏览器里跑通。
 
 - 总计：70

@@ -1,6 +1,6 @@
 ---
 sidebar_position: 1
-slug: /
+slug: /intro
 ---
 
 # ktjs-dockview
@@ -53,7 +53,7 @@ other three are cut from.
 
 ```mermaid
 flowchart TB
-    subgraph upstream["dockview 8.9.1 (MIT)"]
+    subgraph upstream["dockview 8.11.1 (MIT)"]
         core["DockviewComponent<br/>layout, drag, serialization"]
         styles["dist/styles/dockview.css"]
     end
@@ -101,13 +101,13 @@ JavaScript side (`JSON.stringify`) if a string is what you need.
 | `dockview-enterprise` | **commercial** | proprietary licence, not redistributable here |
 | the `modules` system (`registerModules`) | MIT | a plugin registry for extra features; not declared yet |
 
-See [Licensing](guide/licensing.md) for the upstream texts and what a consumer has to do about them.
+See [Licensing](licensing.md) for the upstream texts and what a consumer has to do about them.
 
 ## Reading order
 
-1. [Getting started](guide/getting-started.md) — the dependency, the stylesheet, the first dock.
-2. [Usage](guide/usage.md) — panels, groups, events, layouts, themes, and the other three factories.
-3. [Licensing](guide/licensing.md) — MIT here, MIT upstream, and the commercial package that stays out.
+1. [Getting started](getting-started.md) — the dependency, the stylesheet, the first dock.
+2. [Usage](usage.md) — panels, groups, events, layouts, themes, and the other three factories.
+3. [Licensing](licensing.md) — MIT here, MIT upstream, and the commercial package that stays out.
 
 The [demo](https://shijianjs.github.io/ktjs-dockview/demo/) is a running consumer of this module, and
 the [API reference](https://shijianjs.github.io/ktjs-dockview/api/) is the Dokka output for every

@@ -22,7 +22,7 @@ api.maximizeGroup(api.getPanel("alpha")!!)
 
 | Module | npm package | Wrapper version |
 | --- | --- | --- |
-| [ktjs-dockview](ktjs-dockview/README.md) | `dockview` | `8.9.1-kt.1` |
+| [ktjs-dockview](ktjs-dockview/README.md) | `dockview` | `8.11.1-kt.1` |
 
 ## What the wrapper maps
 
@@ -86,4 +86,4 @@ After adding or upgrading an npm dependency, refresh the shared lock file:
 
 Released under the [MIT License](LICENSE). Upstream `dockview` is MIT too, © dockview contributors;
 the enterprise package is proprietary and is not part of this wrapper — see
-[Licensing](https://shijianjs.github.io/ktjs-dockview/guide/licensing).
+[Licensing](https://shijianjs.github.io/ktjs-dockview/user-guide/licensing).

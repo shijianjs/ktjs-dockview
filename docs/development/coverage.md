@@ -3,7 +3,7 @@
 ## 来源与范围
 
 - 上游：[dockview/dockview](https://github.com/dockview/dockview)，本地副本 `S:\workspace\github\dockview\dockview`
-- 版本：`dockview` 8.9.1（根 `package.json`），类型在 npm 包的 `dist/cjs/index.d.ts` 及子目录
+- 版本：`dockview` 8.11.1（根 `package.json`），类型在 npm 包的 `dist/cjs/index.d.ts` 及子目录
 - 声明依据：上游自带的 `.d.ts`（不是源码推断）；`dockview` 直接 `export * from "dockview-core"`，
   两份声明一致，取 `dockview` 作为唯一的 npm 依赖
 - 核对日期：2026-11-22
@@ -111,4 +111,4 @@ overflow 细节相关，等对应能力纳入时一起补，避免声明一堆�
 
 上游根 `LICENCE.md` 明确「不是所有包共用同一个许可」：`dockview-core`、`dockview`、三个框架绑定包是
 MIT，`dockview-enterprise` 是商业专有。本封装只依赖 MIT 的 `dockview`；许可声明见
-[`../guide/licensing.md`](../src/jsMain/resources/docs/guide/licensing.md)。
+[`../user-guide/licensing.md`](../src/jsMain/resources/docs/user-guide/licensing.md)。

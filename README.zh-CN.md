@@ -22,7 +22,7 @@ api.maximizeGroup(api.getPanel("alpha")!!)
 
 | 模块 | npm 包 | wrapper 版本 |
 | --- | --- | --- |
-| [ktjs-dockview](ktjs-dockview/README.zh-CN.md) | `dockview` | `8.9.1-kt.1` |
+| [ktjs-dockview](ktjs-dockview/README.zh-CN.md) | `dockview` | `8.11.1-kt.1` |
 
 ## 封装了什么
 
@@ -83,4 +83,4 @@ api.maximizeGroup(api.getPanel("alpha")!!)
 
 以 [MIT License](LICENSE) 发布。上游 `dockview` 同为 MIT，版权归 dockview contributors；
 enterprise 包是专有许可，不属于本封装——见
-[许可证](https://shijianjs.github.io/ktjs-dockview/zh-Hans/guide/licensing)。
+[许可证](https://shijianjs.github.io/ktjs-dockview/zh-Hans/user-guide/licensing)。

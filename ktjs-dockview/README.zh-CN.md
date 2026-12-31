@@ -8,7 +8,7 @@
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-dockview:8.9.1-kt.1")
+    implementation("io.github.shijianjs:ktjs-dockview:8.11.1-kt.1")
 }
 ```
 

@@ -1,6 +1,6 @@
 ---
 sidebar_position: 1
-slug: /
+slug: /intro
 ---
 
 # ktjs-dockview
@@ -51,7 +51,7 @@ demo 演练的是 dock，因为另外三个布局是由它派生出来的。
 
 ```mermaid
 flowchart TB
-    subgraph upstream["dockview 8.9.1（MIT）"]
+    subgraph upstream["dockview 8.11.1（MIT）"]
         core["DockviewComponent<br/>布局、拖拽、序列化"]
         styles["dist/styles/dockview.css"]
     end
@@ -98,13 +98,13 @@ flowchart LR
 | `dockview-enterprise` | **商业许可** | 专有许可，不能在这里再分发 |
 | `modules` 系统（`registerModules`） | MIT | 额外功能的插件注册表，暂未声明 |
 
-许可细节与消费方要做的事见[许可](guide/licensing.md)。
+许可细节与消费方要做的事见[许可](licensing.md)。
 
 ## 阅读顺序
 
-1. [快速开始](guide/getting-started.md)——依赖、样式表、第一个 dock。
-2. [使用](guide/usage.md)——面板、分组、事件、布局、主题，以及另外三个工厂。
-3. [许可](guide/licensing.md)——本模块 MIT、上游 MIT，以及必须排除的商业包。
+1. [快速开始](getting-started.md)——依赖、样式表、第一个 dock。
+2. [使用](usage.md)——面板、分组、事件、布局、主题，以及另外三个工厂。
+3. [许可](licensing.md)——本模块 MIT、上游 MIT，以及必须排除的商业包。
 
 [demo](https://shijianjs.github.io/ktjs-dockview/demo/) 是这个模块的真实使用方，
 [API 文档](https://shijianjs.github.io/ktjs-dockview/api/) 是本模块每个声明的 Dokka 输出。
